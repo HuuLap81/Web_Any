@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lời nhắn 💌</title>
+  <style>
+    body{
+      margin:0; font-family:sans-serif;
+      background:linear-gradient(180deg,#0a0a12,#1a1a2e);
+      color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;
+    }
+    .container{
+      max-width:600px; width:100%;
+      background:#ffffff10; border:1px solid #ffffff22;
+      border-radius:18px; padding:20px; backdrop-filter:blur(6px);
+      box-shadow:0 8px 24px #00000066;
+    }
+    h1{text-align:center; margin:0 0 20px; font-size:26px}
+   textarea {
+    width: 100%;
+    min-height: 100px;
+    border-radius: 12px;
+    border: 1px solid #ffffff22;
+    background: #ffffff0d;
+    color: #fff;
+    padding: 12px;
+    font-size: 15px;
+    resize: vertical;
+    margin-left: -2%;
+}
+    button{
+      margin-top:10px; background:linear-gradient(90deg,#ff7aca,#7ad9ff);
+      border:none; padding:10px 18px; border-radius:10px;
+      font-weight:600; color:#fff; cursor:pointer;
+      float:right; transition:.2s;
+    }
+    button:hover{transform:translateY(-2px); opacity:0.9}
+    .msglist{margin-top:60px; display:flex; flex-direction:column; gap:12px;}
+    .msg{
+      background:#ffffff15; border:1px solid #ffffff25;
+      padding:10px 14px; border-radius:10px; animation:fadeIn .5s ease;
+    }
+    @keyframes fadeIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+    a.back{display:inline-block; margin-top:20px; text-decoration:none; color:#aaa}
+    a.back:hover{color:#fff}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💌 Viết lời nhắn</h1>
+    <textarea id="msgInput" placeholder="Viết điều gì đó ngọt ngào..."></textarea>
+    <button onclick="WriteMessage.add()">Gửi</button>
+    <div id="msgList" class="msglist"></div>
+    <a href="index.html" class="back">← Quay lại trang chính</a>
+  </div>
+  
+  <script>
+    class WriteMessage {
+      static add(){
+        const input = document.getElementById("msgInput");
+        const list = document.getElementById("msgList");
+        const text = input.value.trim();
+        if(!text) return;
+
+        // Tạo thẻ div chứa lời nhắn
+        const div = document.createElement("div");
+        div.className = "msg";
+        div.textContent = text;
+
+        // Thêm vào danh sách
+        list.prepend(div);
+
+        // Lưu tạm vào localStorage
+        const messages = JSON.parse(localStorage.getItem("messages") || "[]");
+        messages.unshift(text);
+        localStorage.setItem("messages", JSON.stringify(messages));
+
+        input.value = "";
+      }
+
+      static load(){
+        const list = document.getElementById("msgList");
+        const messages = JSON.parse(localStorage.getItem("messages") || "[]");
+        messages.forEach(m=>{
+          const div = document.createElement("div");
+          div.className = "msg";
+          div.textContent = m;
+          list.append(div);
+        });
+      }
+    }
+    WriteMessage.load();
+  </script>
+</body>
+</html>

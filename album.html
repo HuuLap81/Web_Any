@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Album ảnh 💕</title>
+  <style>
+    body{
+      margin:0; font-family:sans-serif;
+      background:linear-gradient(180deg,#0a0a12,#1a1a2e);
+      color:#fff; min-height:100vh;
+      display:flex; justify-content:center; align-items:start; padding:20px;
+    }
+    .container{
+      max-width:1000px; width:100%;
+    }
+    h1{text-align:center; margin:0 0 20px; font-size:26px}
+    .grid{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    }
+    .grid img{
+      width:100%; height:200px; object-fit:cover;
+      border-radius:12px; cursor:pointer;
+      transition:.3s;
+    }
+    .grid img:hover{transform:scale(1.05)}
+    a.back{display:block; margin-top:20px; text-align:center; text-decoration:none; color:#aaa}
+    a.back:hover{color:#fff}
+    /* Lightbox */
+    .lightbox{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.9);
+      display:flex; justify-content:center; align-items:center;
+      visibility:hidden; opacity:0; transition:.3s;
+    }
+    .lightbox.active{visibility:visible; opacity:1}
+    .lightbox img{
+      max-width:90%; max-height:80%; border-radius:10px;
+      box-shadow:0 8px 24px #000;
+    }
+    .lightbox span{
+      position:absolute; top:20px; right:30px;
+      font-size:30px; cursor:pointer; color:#fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📸 Album ảnh kỷ niệm</h1>
+    <div class="grid">
+      <!-- Thay ảnh bằng link của bạn -->
+      <img src="z4930321147074_19d9693fecc0572e97c76c9aca8b2b0a.jpg" alt="ảnh 1" onclick="openLightbox(this.src)">
+      <img src="z4930321163932_e180f11e7f6f80a4d83d0e12f15e26e8.jpg" alt="ảnh 2" onclick="openLightbox(this.src)">
+      <img src="z4930321175145_60cbf9eeeace586c358f8f683ae184f8.jpg" alt="ảnh 3" onclick="openLightbox(this.src)">
+      <img src="z4930321177257_2a7be8cbdf44375f1576bc04e19d917c.jpg" alt="ảnh 4" onclick="openLightbox(this.src)">
+      <img src="z4930321190095_a821b22281f344eb165677e6786eb943.jpg" alt="ảnh 5" onclick="openLightbox(this.src)">
+      <img src="z4930321202633_0dbc9c265b9a1d863c1bb38366a5bceb.jpg" alt="ảnh 6" onclick="openLightbox(this.src)">
+      <img src="z4930321207168_36ef2da5b10552a0a65de404de28570a.jpg" alt="ảnh 7" onclick="openLightbox(this.src)">
+      <img src="z4930321216189_1373e8d3c369348eab28b741d9fd9388.jpg" alt="ảnh 8" onclick="openLightbox(this.src)">
+      <img src="z4930321229037_eda577ba8f53f8d8706ac32c198ebf2f.jpg" alt="ảnh 9" onclick="openLightbox(this.src)">
+      <img src="z4930321274328_4f5f3e864e32fd169d88addee0d22008.jpg" alt="ảnh 10" onclick="openLightbox(this.src)">
+      <img src="z4930321202633_0dbc9c265b9a1d863c1bb38366a5bceb.jpg" alt="ảnh 11" onclick="openLightbox(this.src)">
+      <img src="z4930323727822_e80235e8860fe968837c24a417dd585b.jpg" alt="ảnh 12" onclick="openLightbox(this.src)">
+      <img src="13.jpg" alt="ảnh 13" onclick="openLightbox(this.src)">
+      <img src="14.jpg" alt="ảnh 14" onclick="openLightbox(this.src)">
+      <img src="15.jpg" alt="ảnh 15" onclick="openLightbox(this.src)">
+      <img src="16.jpg" alt="ảnh 16" onclick="openLightbox(this.src)">
+      <img src="17.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="18.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="19.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="20.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="21.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="22.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="23.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="24.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="25.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="26.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="27.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="28.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="29.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+      <img src="30.jpg" alt="ảnh 17" onclick="openLightbox(this.src)">
+    </div>
+    <a href="index.html" class="back">← Quay lại trang chính</a>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span>&times;</span>
+    <img src="" alt="preview">
+  </div>
+
+  <script>
+    function openLightbox(src){
+      const lb=document.getElementById("lightbox");
+      lb.classList.add("active");
+      lb.querySelector("img").src=src;
+    }
+    function closeLightbox(e){
+      if(e.target.tagName==="IMG") return; // click vào ảnh không đóng
+      document.getElementById("lightbox").classList.remove("active");
+    }
+  </script>
+</body>
+</html>
+s
